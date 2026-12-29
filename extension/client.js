@@ -51,11 +51,13 @@ export class Client {
         }
     }
 
+    // start also helps when the service runs but does not answer: RestartUnit
+    // starts a stopped service, and StartUnit would leave a running one alone.
     async start() {
         try {
             await new Promise((resolve, reject) => {
                 Gio.DBus.session.call('org.freedesktop.systemd1', '/org/freedesktop/systemd1',
-                    'org.freedesktop.systemd1.Manager', 'StartUnit',
+                    'org.freedesktop.systemd1.Manager', 'RestartUnit',
                     new GLib.Variant('(ss)', ['socd.service', 'replace']), null,
                     Gio.DBusCallFlags.NONE, 10000, null, (bus, result) => {
                         try {

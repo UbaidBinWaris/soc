@@ -2,24 +2,31 @@
 
 See which programs on your Linux laptop use the network, decide what each one may reach, and find out what personal data they send.
 
-There is also a version for Android phones, in [mobile/](mobile/README.md). The rest of this page is about the laptop.
+There is also a version for Android phones, on the [releases page](https://github.com/UbaidBinWaris/soc/releases). Its source and guide are in `mobile/`. The rest of this page is about the laptop.
 
 Soc works with the [OpenSnitch](https://github.com/evilsocket/opensnitch) firewall. OpenSnitch does the blocking. Soc replaces its window with your policy, a log, a command (`soc`) and a GNOME top bar menu.
 
 ## Install
 
-For Arch Linux with GNOME 51:
+For Arch Linux with GNOME 51. Download the `soc-firewall` file from the [releases page](https://github.com/UbaidBinWaris/soc/releases), then run in that folder:
 
 ```sh
-sudo pacman -S --needed go opensnitch jq wireshark-cli nss uv
+sudo pacman -S --needed base-devel wireshark-cli
+tar xf soc-firewall-*.src.tar.gz
+cd soc-firewall
+makepkg -si                             # builds and installs it
+sudo usermod -aG wireshark "$USER"      # lets Soc record packets
 sudo systemctl enable --now opensnitchd
-sudo usermod -aG wireshark "$USER"   # lets Soc record packets; log out and in afterwards
-./packaging/install.sh
+soc-setup
 ```
 
-`install.sh` asks for sudo once, to change three OpenSnitch settings: where its socket is, whether it reports traffic from unknown programs, and whether a restart cuts all connections. The old settings are kept in `/etc/opensnitchd/default-config.json.before-soc`.
+Log out and back in once to see the shield in the top bar.
 
-Log out and back in once to see the shield in the top bar. `./packaging/uninstall.sh` undoes everything.
+`soc-setup` asks for sudo once, to change three OpenSnitch settings: where its socket is, whether it reports traffic from unknown programs, and whether a restart cuts all connections. The old settings are kept in `/etc/opensnitchd/default-config.json.before-soc`.
+
+Soc works for one user per computer. To remove it, run `soc-setup --undo` and then `sudo pacman -R soc-firewall`.
+
+To build it yourself instead, install `go` and `jq` and run `./packaging/install.sh`. That puts everything in your home folder; `./packaging/uninstall.sh` removes it again.
 
 ## Use
 
@@ -80,4 +87,8 @@ go test -race ./...
 
 `cmd/socd` is the service and `cmd/soc` the command. `internal/rules` turns the policy into OpenSnitch rules, `internal/firewall` talks to OpenSnitch, and `extension/` is the GNOME menu.
 
-`proto/ui.proto` comes from OpenSnitch and is under GPL-3.0.
+`packaging/arch` holds the Arch package.
+
+## License
+
+Soc for the laptop is under GPL-3.0, like OpenSnitch, whose `proto/ui.proto` it uses.

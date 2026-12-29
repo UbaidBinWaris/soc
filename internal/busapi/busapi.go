@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
+	"sync/atomic"
 	"time"
 
 	"github.com/UbaidBinWaris/soc/internal/config"
@@ -154,10 +156,49 @@ func (a api) UpdateLists() *dbus.Error {
 	return fail(a.b.UpdateLists(ctx))
 }
 
-type Bus struct{ conn *dbus.Conn }
+// Bus is the service's place on the session bus.
+type Bus struct{ conn atomic.Pointer[dbus.Conn] }
 
-// Serve claims the bus name. It fails if another copy is already running.
-func Serve(b Backend) (*Bus, error) {
+// Serve claims the bus name and keeps it until ctx ends. It fails if another
+// copy is already running.
+func Serve(ctx context.Context, b Backend) (*Bus, error) {
+	conn, err := connect(b)
+	if err != nil {
+		return nil, err
+	}
+	bus := &Bus{}
+	bus.conn.Store(conn)
+	go bus.keep(ctx, b)
+	return bus, nil
+}
+
+// keep connects again when the bus goes away. GNOME restarts the bus at every
+// logout, while this service can run on into the next login.
+func (b *Bus) keep(ctx context.Context, backend Backend) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-b.conn.Load().Context().Done():
+		}
+		for wait := time.Second; ; wait = min(2*wait, 10*time.Second) {
+			select {
+			case <-ctx.Done():
+				return
+			case <-time.After(wait):
+			}
+			conn, err := connect(backend)
+			if err == nil {
+				b.conn.Store(conn)
+				slog.Info("connected to the new session bus")
+				break
+			}
+			slog.Warn("no session bus, retrying", "err", err)
+		}
+	}
+}
+
+func connect(b Backend) (*dbus.Conn, error) {
 	conn, err := dbus.ConnectSessionBus()
 	if err != nil {
 		return nil, err
@@ -182,15 +223,15 @@ func Serve(b Backend) (*Bus, error) {
 		conn.Close()
 		return nil, err
 	}
-	return &Bus{conn}, nil
+	return conn, nil
 }
 
-func (b *Bus) Changed() { b.conn.Emit(Path, Iface+".Changed") }
+func (b *Bus) Changed() { b.conn.Load().Emit(Path, Iface+".Changed") }
 
 func (b *Bus) Prompt(p firewall.Prompt) {
 	if raw, err := json.Marshal(p); err == nil {
-		b.conn.Emit(Path, Iface+".Prompt", string(raw))
+		b.conn.Load().Emit(Path, Iface+".Prompt", string(raw))
 	}
 }
 
-func (b *Bus) Close() error { return b.conn.Close() }
+func (b *Bus) Close() error { return b.conn.Load().Close() }

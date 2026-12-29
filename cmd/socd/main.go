@@ -85,7 +85,7 @@ func run() error {
 		},
 		Changed: s.changed,
 	})
-	bus, err := busapi.Serve(s)
+	bus, err := busapi.Serve(ctx, s)
 	if err != nil {
 		return err
 	}

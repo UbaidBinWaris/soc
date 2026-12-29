@@ -1,4 +1,5 @@
 /bin/
+/build/
 .remember/
 .serena/
 *.pcap

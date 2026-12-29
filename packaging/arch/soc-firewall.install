@@ -1,0 +1,20 @@
+post_install() {
+  echo '==> Turn Soc on as your normal user:'
+  echo '      sudo systemctl enable --now opensnitchd'
+  echo '      soc-setup'
+  echo '    Then log out and back in to see the shield in the top bar.'
+}
+
+post_upgrade() {
+  echo '==> To use the new version now: systemctl --user restart socd'
+}
+
+# Without Soc, OpenSnitch would keep waiting for it, so its settings go back too.
+pre_remove() {
+  /usr/bin/soc-setup --system-off
+}
+
+post_remove() {
+  echo '==> OpenSnitch has its old settings back.'
+  echo '    If you did not run "soc-setup --undo" before: systemctl restart opensnitchd'
+}
