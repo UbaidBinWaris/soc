@@ -1,0 +1,143 @@
+diff --git a/app/src/full/AndroidManifest.xml b/app/src/full/AndroidManifest.xml
+index 4a66336..5305308 100644
+--- a/app/src/full/AndroidManifest.xml
++++ b/app/src/full/AndroidManifest.xml
+@@ -165,6 +165,9 @@
+             android:finishOnTaskLaunch="true" />
+         <activity android:name=".ui.activity.EventsActivity"
+             android:finishOnTaskLaunch="true" />
++        <activity android:name="io.github.ubaidbinwaris.soc.load.LoadActivity"
++            android:exported="false"
++            android:finishOnTaskLaunch="true" />
+         <activity
+             android:name=".ui.NotificationHandlerActivity"
+             android:excludeFromRecents="true"
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index d982ca1..71de089 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -39,6 +39,15 @@
+ 
+     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+ 
++    <!-- Read which apps are working and which data they use. Android gives these only from a
++         computer: adb shell pm grant <this app> <permission> -->
++    <uses-permission
++        android:name="android.permission.DUMP"
++        tools:ignore="ProtectedPermissions" />
++    <uses-permission
++        android:name="android.permission.PACKAGE_USAGE_STATS"
++        tools:ignore="ProtectedPermissions" />
++
+     <!-- required by Window#setHideOverlayWindows (API 31+) on some builds -->
+     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+ 
+diff --git a/app/src/main/java/com/celzero/bravedns/ui/fragment/ConfigureFragment.kt b/app/src/main/java/com/celzero/bravedns/ui/fragment/ConfigureFragment.kt
+index 7f7ec18..640a69a 100644
+--- a/app/src/main/java/com/celzero/bravedns/ui/fragment/ConfigureFragment.kt
++++ b/app/src/main/java/com/celzero/bravedns/ui/fragment/ConfigureFragment.kt
+@@ -34,6 +34,7 @@ import com.celzero.bravedns.ui.activity.ProxySettingsActivity
+ import com.celzero.bravedns.ui.activity.TunnelSettingsActivity
+ import com.celzero.bravedns.util.Utilities
+ import dev.androidbroadcast.vbpd.viewBinding
++import io.github.ubaidbinwaris.soc.load.LoadActivity
+ 
+ class ConfigureFragment : Fragment(R.layout.fragment_configure) {
+ 
+@@ -91,6 +92,10 @@ class ConfigureFragment : Fragment(R.layout.fragment_configure) {
+             startActivity(ScreenType.APPS)
+         }
+ 
++        b.fsLoadCard.setOnClickListener {
++            startActivity(Intent(requireContext(), LoadActivity::class.java))
++        }
++
+         b.fsDnsCard.setOnClickListener {
+             // open dns configuration
+             startActivity(ScreenType.DNS)
+diff --git a/app/src/main/res/layout/fragment_configure.xml b/app/src/main/res/layout/fragment_configure.xml
+index b57cf44..5cb66cb 100644
+--- a/app/src/main/res/layout/fragment_configure.xml
++++ b/app/src/main/res/layout/fragment_configure.xml
+@@ -464,6 +464,81 @@
+                         app:tint="?attr/colorOnSurfaceVariant" />
+                 </androidx.constraintlayout.widget.ConstraintLayout>
+ 
++                <com.google.android.material.divider.MaterialDivider
++                    android:layout_width="match_parent"
++                    android:layout_height="wrap_content"
++                    android:layout_marginStart="56dp"
++                    android:layout_marginTop="5dp"
++                    android:layout_marginEnd="16dp"
++                    android:layout_marginBottom="5dp"
++                    app:dividerColor="?attr/colorSurfaceVariant" />
++
++                <androidx.constraintlayout.widget.ConstraintLayout
++                    android:id="@+id/fs_load_card"
++                    android:layout_width="match_parent"
++                    android:layout_height="wrap_content"
++                    android:background="?attr/selectableItemBackground"
++                    android:clickable="true"
++                    android:focusable="true"
++                    android:minHeight="64dp"
++                    android:paddingStart="16dp"
++                    android:paddingTop="14dp"
++                    android:paddingEnd="16dp"
++                    android:paddingBottom="14dp">
++
++                    <androidx.appcompat.widget.AppCompatImageView
++                        android:id="@+id/fs_load_icon"
++                        android:layout_width="24dp"
++                        android:layout_height="24dp"
++                        android:importantForAccessibility="no"
++                        android:src="@drawable/soc_ic_load"
++                        app:layout_constraintBottom_toBottomOf="parent"
++                        app:layout_constraintStart_toStartOf="parent"
++                        app:layout_constraintTop_toTopOf="parent"
++                        app:tint="?attr/colorOnSurfaceVariant" />
++
++                    <LinearLayout
++                        android:id="@+id/fs_load_text_container"
++                        android:layout_width="0dp"
++                        android:layout_height="wrap_content"
++                        android:layout_marginStart="16dp"
++                        android:layout_marginEnd="8dp"
++                        android:orientation="vertical"
++                        app:layout_constraintBottom_toBottomOf="parent"
++                        app:layout_constraintEnd_toStartOf="@+id/fs_load_iv"
++                        app:layout_constraintStart_toEndOf="@+id/fs_load_icon"
++                        app:layout_constraintTop_toTopOf="parent">
++
++                        <androidx.appcompat.widget.AppCompatTextView
++                            android:id="@+id/fs_load_tv"
++                            android:layout_width="match_parent"
++                            android:layout_height="wrap_content"
++                            android:text="@string/soc_load_title"
++                            android:textAppearance="?attr/textAppearanceTitleMedium"
++                            android:textColor="?attr/colorOnSurface" />
++
++                        <androidx.appcompat.widget.AppCompatTextView
++                            android:layout_width="match_parent"
++                            android:layout_height="wrap_content"
++                            android:layout_marginTop="2dp"
++                            android:text="@string/soc_load_desc"
++                            android:textAppearance="?attr/textAppearanceBodySmall"
++                            android:textColor="?attr/colorOnSurfaceVariant" />
++                    </LinearLayout>
++
++                    <androidx.appcompat.widget.AppCompatImageView
++                        android:id="@+id/fs_load_iv"
++                        android:layout_width="16dp"
++                        android:layout_height="16dp"
++                        android:alpha="0.45"
++                        android:importantForAccessibility="no"
++                        android:src="@drawable/ic_right_arrow_white"
++                        app:layout_constraintBottom_toBottomOf="parent"
++                        app:layout_constraintEnd_toEndOf="parent"
++                        app:layout_constraintTop_toTopOf="parent"
++                        app:tint="?attr/colorOnSurfaceVariant" />
++                </androidx.constraintlayout.widget.ConstraintLayout>
++
+                 <com.google.android.material.divider.MaterialDivider
+                     android:layout_width="match_parent"
+                     android:layout_height="wrap_content"

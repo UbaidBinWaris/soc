@@ -1,0 +1,7 @@
+{
+  "uuid": "soc@ubaidbinwaris.github.io",
+  "name": "Soc",
+  "description": "Shows which apps use the network and lets you decide what each one may reach.",
+  "shell-version": ["51"],
+  "url": "https://github.com/UbaidBinWaris/soc"
+}

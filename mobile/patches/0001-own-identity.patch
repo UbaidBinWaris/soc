@@ -1,0 +1,71 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 9869451..6fed7f7 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -133,7 +133,7 @@ android {
+     namespace = "com.celzero.bravedns"
+ 
+     defaultConfig {
+-        applicationId = "com.celzero.bravedns"
++        applicationId = "io.github.ubaidbinwaris.soc"
+         minSdk = libs.versions.android.minSdk.get().toInt()
+         targetSdk = libs.versions.android.targetSdk.get().toInt()
+         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+diff --git a/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt b/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
+index 95cad4e..dc76a59 100644
+--- a/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
++++ b/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
+@@ -377,7 +377,7 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
+         booleanPref("background_mode").withDefault<Boolean>(false)
+ 
+     // whether to check for app updates once-a-week (on website / play-store builds)
+-    var checkForAppUpdate by booleanPref("check_for_app_update").withDefault<Boolean>(true)
++    var checkForAppUpdate by booleanPref("check_for_app_update").withDefault<Boolean>(false)
+ 
+     // last connected dns label name and url
+     var connectedDnsName by
+diff --git a/app/src/main/java/com/celzero/bravedns/util/Constants.kt b/app/src/main/java/com/celzero/bravedns/util/Constants.kt
+index b4b8931..2641e9c 100644
+--- a/app/src/main/java/com/celzero/bravedns/util/Constants.kt
++++ b/app/src/main/java/com/celzero/bravedns/util/Constants.kt
+@@ -15,6 +15,7 @@
+  */
+ package com.celzero.bravedns.util
+ 
++import com.celzero.bravedns.BuildConfig
+ import java.io.File
+ import java.util.concurrent.TimeUnit
+ 
+@@ -60,7 +61,7 @@ class Constants {
+         const val ONDEVICE_BLOCKLIST_UPDATE_CHECK_QUERYPART_1 = "update"
+         const val ONDEVICE_BLOCKLIST_UPDATE_CHECK_QUERYPART_2 = "blocklists"
+ 
+-        const val RETHINK_PACKAGE = "com.celzero.bravedns"
++        const val RETHINK_PACKAGE = BuildConfig.APPLICATION_ID
+ 
+         // url to check if there is update available for on-device blocklist
+         const val ONDEVICE_IPDB_UPDATE_CHECK_URL =
+diff --git a/app/src/main/res/values/ic_launcher_background.xml b/app/src/main/res/values/ic_launcher_background.xml
+index c5d5899..361b013 100644
+--- a/app/src/main/res/values/ic_launcher_background.xml
++++ b/app/src/main/res/values/ic_launcher_background.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <color name="ic_launcher_background">#FFFFFF</color>
++    <color name="ic_launcher_background">#9FE3CF</color>
+ </resources>
+\ No newline at end of file
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index c39b082..5ac73ab 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,6 +1,6 @@
+ <resources>
+-    <string name="app_name" translatable="false">Rethink</string>
+-    <string name="app_name_small_case" translatable="false">rethink</string>
++    <string name="app_name" translatable="false">Soc</string>
++    <string name="app_name_small_case" translatable="false">soc</string>
+     <string name="app_name_alpha" translatable="false">RETHINK α</string>
+     <string name="title_about" translatable="true">About</string>
+     <string name="title_settings" translatable="true">Settings</string>

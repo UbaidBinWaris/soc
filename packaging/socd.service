@@ -1,0 +1,18 @@
+[Unit]
+Description=Soc network monitor and firewall policy
+Documentation=https://github.com/UbaidBinWaris/soc
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+ExecStart=%h/.local/bin/socd
+Restart=on-failure
+RestartSec=3
+# A runaway bug must not slow the machine down. Sandboxing options are left out
+# on purpose: they switch off the permission dumpcap needs to record packets.
+MemoryHigh=400M
+MemoryMax=800M
+CPUWeight=50
+
+[Install]
+WantedBy=default.target

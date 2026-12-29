@@ -1,0 +1,8 @@
+/bin/
+.remember/
+.serena/
+*.pcap
+*.pcapng
+__pycache__/
+.venv/
+mobile/build/

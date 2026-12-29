@@ -1,0 +1,38 @@
+diff --git a/app/src/main/java/com/celzero/bravedns/net/manager/ConnectionTracer.kt b/app/src/main/java/com/celzero/bravedns/net/manager/ConnectionTracer.kt
+index 0e92525..c5e2dbb 100644
+--- a/app/src/main/java/com/celzero/bravedns/net/manager/ConnectionTracer.kt
++++ b/app/src/main/java/com/celzero/bravedns/net/manager/ConnectionTracer.kt
+@@ -25,6 +25,7 @@ class ConnectionTracer(ctx: Context) {
+         // key format (Prot 17|Src 10.111.222.1| Dst 10.111.222.3| Dst port 53)
+         private const val DNS_KEY = "17|10.111.222.1|10.111.222.3|53"
+         private const val SEPARATOR = "|"
++        private const val ROOT_UID = 0
+     }
+ 
+     private val cm: ConnectivityManager = ctx.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+@@ -99,6 +100,12 @@ class ConnectionTracer(ctx: Context) {
+             // must be called from io thread to avoid the NetworkOnMainThreadException issue#853
+             uid = cm.getConnectionOwnerUid(protocol, local, remote)
+             Logger.d(LOG_TAG_VPN, "getUidQ: $uid, $key, ${uidCache.getIfPresent(key)}")
++            // The kernel forgets the owner of a TCP connection as soon as the app closes it, and
++            // answers 0. Taken as root, a blocked app could send data by connecting, writing and
++            // closing at once. The cache is no help: another app may use the same address.
++            if (uid == ROOT_UID && protocol == Protocol.TCP.protocolType) {
++                return Constants.INVALID_UID
++            }
+             if (uid != Constants.INVALID_UID) {
+                 addUidToCache(key, uid)
+                 return uid
+diff --git a/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt b/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
+index dc76a59..2165536 100644
+--- a/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
++++ b/app/src/main/java/com/celzero/bravedns/service/PersistentState.kt
+@@ -217,7 +217,7 @@ class PersistentState(context: Context) : SimpleKrate(context), KoinComponent {
+ 
+     // whether to drop packets when the source app originating the reqs couldn't be determined
+     private var _blockUnknownConnections by
+-        booleanPref("block_unknown_connections").withDefault<Boolean>(false)
++        booleanPref("block_unknown_connections").withDefault<Boolean>(true)
+ 
+     // whether user has enable on-device blocklists
+     var blocklistEnabled by

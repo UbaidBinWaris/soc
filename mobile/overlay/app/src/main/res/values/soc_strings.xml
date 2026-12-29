@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="soc_load_title">App activity</string>
+    <string name="soc_load_desc">See which apps slow the phone and which personal data they use</string>
+
+    <string name="soc_load_filter_slowing">Slowing the phone</string>
+    <string name="soc_load_filter_running">Working now</string>
+    <string name="soc_load_filter_data">Personal data</string>
+    <string name="soc_load_filter_all">All apps</string>
+
+    <string name="soc_load_about_slowing">Measured over %1$s on battery since the last full charge.</string>
+    <string name="soc_load_about_slowing_short">Only %1$s on battery since the last full charge. Look again after an hour or more for a fair result.</string>
+    <string name="soc_load_about_running">Apps doing something at this moment. Apps that Android has paused are left out, because they do not slow the phone.</string>
+    <string name="soc_load_about_data">The last time each app used your personal data.</string>
+    <string name="soc_load_about_all">Every installed app. Tap one for details.</string>
+
+    <string name="soc_load_empty_slowing">No app is slowing the phone.</string>
+    <string name="soc_load_empty_running">No app is working right now.</string>
+    <string name="soc_load_empty_data">No app has used personal data lately.</string>
+    <string name="soc_load_failed">Could not read what the apps are doing.</string>
+    <string name="soc_load_retry">Try again</string>
+    <string name="soc_load_refresh">Refresh</string>
+
+    <string name="soc_load_setup_title">One step left on your computer</string>
+    <string name="soc_load_setup_text">Android hides what other apps do until a computer allows it. Turn on USB debugging, connect the phone and run these commands. You only do this once, and it stays on after a restart.</string>
+    <string name="soc_load_setup_copy">Copy commands</string>
+    <string name="soc_load_setup_copied">Commands copied</string>
+
+    <string name="soc_load_verdict_needless">Not needed</string>
+    <string name="soc_load_verdict_heavy">Heavy</string>
+    <string name="soc_load_verdict_light">Some</string>
+    <string name="soc_load_verdict_quiet">Quiet</string>
+    <string name="soc_load_verdict_needed">System</string>
+
+    <string name="soc_load_advice_needless">You have not opened this app for a day or more, yet it keeps working. Open its settings and choose Force stop, then set Battery to Restricted. If you do not need it, uninstall it.</string>
+    <string name="soc_load_advice_needless_preinstalled">You have not opened this app for a day or more, yet it keeps working. It came with the phone, so it may not uninstall. Open its settings and choose Disable, or set Battery to Restricted.</string>
+    <string name="soc_load_advice_heavy">You use this app, but it does a lot while closed. To limit it, open its settings and set Battery to Restricted. Its notifications may then arrive late.</string>
+    <string name="soc_load_advice_light">It does some work while closed, not enough to notice.</string>
+    <string name="soc_load_advice_quiet">It does nothing notable while closed.</string>
+    <string name="soc_load_advice_needed">The phone needs this to work. Leave it running.</string>
+
+    <string name="soc_load_separator" translatable="false">" · "</string>
+    <string name="soc_load_not_opened">Not opened lately</string>
+    <string name="soc_load_nothing_notable">Nothing notable</string>
+    <string name="soc_load_cause_processor">%1$s of processor time while closed</string>
+    <string name="soc_load_cause_awake">kept the phone awake for %1$s</string>
+    <plurals name="soc_load_cause_wakes">
+        <item quantity="one">woke the phone %1$d time</item>
+        <item quantity="other">woke the phone %1$d times</item>
+    </plurals>
+    <string name="soc_load_cause_data">moved %1$s while closed</string>
+    <string name="soc_load_cause_memory">holds %1$s of memory</string>
+    <string name="soc_load_cause_always">never stops running</string>
+    <string name="soc_load_running_for">for %1$s</string>
+
+    <string name="soc_load_state_screen">On screen</string>
+    <string name="soc_load_state_service">Running a service</string>
+    <string name="soc_load_state_background">In the background</string>
+    <string name="soc_load_state_always">Always on</string>
+    <string name="soc_load_state_paused">Paused</string>
+
+    <string name="soc_load_section_battery">Since the last full charge</string>
+    <string name="soc_load_section_processes">Processes</string>
+    <string name="soc_load_section_data">Personal data used</string>
+    <string name="soc_load_fact_opened">Last opened</string>
+    <string name="soc_load_fact_never">Not in the last 90 days</string>
+    <string name="soc_load_fact_screen">On screen</string>
+    <string name="soc_load_fact_cpu">Processor time while closed</string>
+    <string name="soc_load_fact_awake">Kept awake with the screen off</string>
+    <string name="soc_load_fact_wakes">Woke the phone</string>
+    <string name="soc_load_fact_jobs">Background jobs</string>
+    <string name="soc_load_fact_data">Data while closed</string>
+    <string name="soc_load_fact_sent">Data sent in total</string>
+    <string name="soc_load_no_processes">Not running</string>
+    <string name="soc_load_no_data">None on record</string>
+
+    <string name="soc_load_open_settings">Open app settings</string>
+    <string name="soc_load_open_firewall">Firewall and connections</string>
+
+    <string name="soc_load_ago">%1$s ago</string>
+    <string name="soc_load_ago_closed">%1$s ago while closed</string>
+    <string name="soc_load_days">%1$d days</string>
+    <string name="soc_load_hours">%1$d h %2$d min</string>
+    <string name="soc_load_minutes">%1$d min</string>
+    <string name="soc_load_seconds">%1$d s</string>
+
+    <string name="soc_load_data_location">Location</string>
+    <string name="soc_load_data_microphone">Microphone</string>
+    <string name="soc_load_data_camera">Camera</string>
+    <string name="soc_load_data_contacts">Contacts</string>
+    <string name="soc_load_data_messages">Text messages</string>
+    <string name="soc_load_data_calls">Call history</string>
+    <string name="soc_load_data_calendar">Calendar</string>
+    <string name="soc_load_data_files">Photos and files</string>
+    <string name="soc_load_data_clipboard">Copied text</string>
+    <string name="soc_load_data_identity">Phone number and identity</string>
+    <string name="soc_load_data_accounts">Accounts</string>
+    <string name="soc_load_data_health">Health sensors</string>
+    <string name="soc_load_data_movement">Movement</string>
+    <string name="soc_load_data_notifications">Notifications</string>
+    <string name="soc_load_data_nearby">Nearby Wi-Fi and Bluetooth</string>
+</resources>
