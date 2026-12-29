@@ -1,10 +1,34 @@
-# Soc
+# Soc: per-app firewall and privacy monitor for Linux and Android
 
-See which programs on your Linux laptop use the network, decide what each one may reach, and find out what personal data they send.
+See which programs use the network, decide what each one may reach, and check what personal data they use. If you know Little Snitch on macOS or NetGuard on Android, this is the same idea.
 
-There is also a version for Android phones, on the [releases page](https://github.com/UbaidBinWaris/soc/releases). Its source and guide are in `mobile/`. The rest of this page is about the laptop.
+<p>
+  <img src="docs/images/gnome-firewall-menu.png" width="380" alt="Soc in the GNOME top bar: two programs wait for an answer, with Block and Allow buttons, above switches for malware, trackers and packet recording">
+  <img src="docs/images/per-app-firewall-levels.png" width="380" alt="Firewall levels for one program, Full, Standard, Limited and Blocked, and the addresses it contacted today">
+</p>
 
-Soc works with the [OpenSnitch](https://github.com/evilsocket/opensnitch) firewall. OpenSnitch does the blocking. Soc replaces its window with your policy, a log, a command (`soc`) and a GNOME top bar menu.
+*Example data.*
+
+## Which version do you need?
+
+| | Linux laptop | Android phone |
+|---|---|---|
+| Works on | Arch Linux with GNOME 51 | Android 6 or newer, no root |
+| Based on | [OpenSnitch](https://github.com/evilsocket/opensnitch) | [RethinkDNS](https://github.com/celzero/rethink-app) |
+| Also shows | Personal data a program sends | Apps that slow the phone down |
+| Status | First release | Early version, not yet tested on a real phone |
+| Get it | [Install](#install) | [Download](https://github.com/UbaidBinWaris/soc/releases) and [guide](mobile/README.md) |
+
+## What it does on Linux
+
+The rest of this page is about the laptop. OpenSnitch does the blocking there, and Soc takes the place of its window:
+
+- **Per-app firewall:** allow everything, only what you approve, or nothing, for each program.
+- **Tracker and malware blocking:** with lists that update every day.
+- **Connection log:** which program connected where, and when.
+- **Personal data check:** finds emails, tokens, tracking IDs and locations in what a program sends.
+- **Packet capture:** records traffic for Wireshark.
+- **GNOME top bar menu** and a `soc` command.
 
 ## Install
 

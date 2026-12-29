@@ -1,12 +1,19 @@
-# Soc for Android
+# Soc for Android: a firewall without root that finds apps slowing your phone
 
 See what the apps on your phone do: where they connect, which personal data they use, and which ones slow the phone down. No root needed.
 
 Soc is [RethinkDNS](https://github.com/celzero/rethink-app), an open source firewall, with one screen added: **App activity**. It installs beside the original, under its own name.
 
+<p>
+  <img src="../docs/images/android-app-activity.png" width="270" alt="App activity on Android: apps that slow the phone while closed, marked Not needed or Some">
+  <img src="../docs/images/android-app-details.png" width="270" alt="Details of one app: personal data used, processor time, wake-ups and data while closed">
+</p>
+
+*Shown with two test apps.*
+
 ## Install
 
-You need a computer with `git`, a JDK (17 or newer) and the Android SDK in `~/Android/Sdk`.
+The quick way is the ready-made app on the [releases page](https://github.com/UbaidBinWaris/soc/releases), with its own short guide. To build it yourself, you need a computer with `git`, a JDK (17 or newer) and the Android SDK in `~/Android/Sdk`.
 
 1. On the phone, turn on **Developer options** (tap *Settings > About phone > Software information > Build number* seven times), then **USB debugging**.
 2. On Samsung phones, also turn off *Settings > Security and privacy > Auto Blocker*. It blocks installs over USB. You can turn it on again afterwards.
